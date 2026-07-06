@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vesper — Para un mejor descanso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-1:#241811;
+    --night-2:#17100b;
+    --night-3:#2e1f15;
+    --amber-1:#e8a854;
+    --amber-2:#c97a3d;
+    --amber-3:#8a4a26;
+    --cream:#f3ead9;
+    --linen:#cdbba3;
+    --linen-dim:#9c8a75;
+    --terracotta:#a85434;
+    --line:rgba(243,234,217,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--night-1);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    font-size:11.5px;
+    color:var(--amber-1);
+    font-weight:500;
+  }
+
+  /* woven texture overlay used across dark sections */
+  .weave{
+    background-image:
+      repeating-linear-gradient(0deg, rgba(243,234,217,0.025) 0px, rgba(243,234,217,0.025) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(243,234,217,0.025) 0px, rgba(243,234,217,0.025) 1px, transparent 1px, transparent 3px);
+  }
+
+  /* ---------- announcement bar ---------- */
+  .topbar{
+    background:var(--night-2);
+    color:var(--linen);
+    text-align:center;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    padding:9px 16px;
+    border-bottom:1px solid var(--line);
+  }
+  .topbar strong{color:var(--amber-1); font-weight:500;}
+  .topbar em{font-style:normal; color:var(--linen-dim); margin:0 10px;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 5vw;
+    background:rgba(23,16,11,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    letter-spacing:0.15em;
+    font-style:italic;
+  }
+  .navlinks{display:flex; gap:36px; align-items:center;}
+  .navlinks a{
+    font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--linen); position:relative; padding-bottom:4px;
+  }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--amber-1); transition:width .35s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navcta{
+    border:1px solid var(--amber-2);
+    padding:9px 20px; border-radius:2px;
+    font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--amber-1);
+    transition:background .3s ease,color .3s ease;
+  }
+  .navcta:hover{background:var(--amber-2); color:var(--night-1);}
+  .navmenu-toggle{display:none;}
+  @media(max-width:880px){
+    .navlinks{display:none;}
+    .navmenu-toggle{display:block; font-size:22px; color:var(--cream); background:none;border:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:flex-end;
+    background:#000;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0.72;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 75%, rgba(232,168,84,0.35), transparent 70%),
+      linear-gradient(180deg, rgba(23,16,11,0.35) 0%, rgba(23,16,11,0.15) 40%, rgba(23,16,11,0.92) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    padding:0 5vw 8vw;
+    max-width:820px;
+  }
+  .hero h1{
+    font-size:clamp(48px,8vw,104px);
+    line-height:0.98;
+    color:var(--cream);
+  }
+  .hero h1 em{font-style:italic; color:var(--amber-1);}
+  .hero p{
+    font-size:18px; line-height:1.6; color:var(--linen);
+    max-width:480px; margin-top:22px; font-weight:300;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--amber-1); color:var(--night-2);
+    padding:15px 34px; border-radius:2px;
+    font-size:13px; letter-spacing:0.1em; text-transform:uppercase; font-weight:500;
+    transition:background .3s ease, transform .3s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--cream); transform:translateY(-1px);}
+  .btn-ghost{
+    border:1px solid rgba(243,234,217,0.4);
+    color:var(--cream);
+    padding:15px 34px; border-radius:2px;
+    font-size:13px; letter-spacing:0.1em; text-transform:uppercase;
+    transition:border-color .3s ease;
+  }
+  .btn-ghost:hover{border-color:var(--amber-1); color:var(--amber-1);}
+  .scroll-cue{
+    position:absolute; bottom:28px; left:5vw; z-index:2;
+    font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--linen-dim);
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue::before{
+    content:''; width:1px; height:34px; background:var(--linen-dim);
+    animation:scrolldrop 2.4s ease-in-out infinite;
+  }
+  @keyframes scrolldrop{0%{opacity:0.1;transform:scaleY(0.2);transform-origin:top;}50%{opacity:1;transform:scaleY(1);}100%{opacity:0.1;transform:scaleY(0.2);transform-origin:bottom;}}
+
+  /* ---------- section helpers ---------- */
+  section{padding:120px 5vw;}
+  .section-head{max-width:640px; margin:0 auto 64px; text-align:center;}
+  .section-head h2{font-size:clamp(32px,4.2vw,54px); margin-top:14px; color:var(--cream);}
+  .section-head p{color:var(--linen); font-size:16px; line-height:1.7; margin-top:18px;}
+  .center{text-align:center;}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- tension / editorial slides ---------- */
+  .editorial{background:var(--night-1);}
+  .ed-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    max-width:1240px; margin:0 auto;
+    border:1px solid var(--line);
+  }
+  .ed-panel{padding:70px 56px; display:flex; flex-direction:column; justify-content:center;}
+  .ed-panel.dark{background:var(--night-2);}
+  .ed-panel.warm{background:linear-gradient(160deg, var(--night-3), var(--night-1));}
+  .ed-panel h3{font-size:clamp(26px,2.6vw,36px); color:var(--cream); margin-bottom:16px;}
+  .ed-panel p{color:var(--linen); line-height:1.75; font-size:15.5px;}
+  .ed-figure{position:relative; overflow:hidden; min-height:420px;}
+  .ed-figure img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  @media(max-width:880px){
+    .ed-grid{grid-template-columns:1fr;}
+    .ed-figure{min-height:320px;}
+  }
+
+  /* ---------- three actions strip ---------- */
+  .actions{background:var(--night-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .actions-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    max-width:1240px; margin:0 auto;
+    background:var(--line);
+  }
+  .action-card{background:var(--night-2); padding:56px 40px; text-align:center;}
+  .action-card .num{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; color:var(--amber-2);}
+  .action-card h3{font-size:30px; color:var(--amber-1); margin:14px 0 16px;}
+  .action-card p{color:var(--linen); font-size:14.5px; line-height:1.7;}
+  @media(max-width:780px){.actions-grid{grid-template-columns:1fr;}}
+
+  /* ---------- product spotlight ---------- */
+  .spotlight{background:var(--night-1); position:relative;}
+  .spot-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:70px; align-items:center;
+    max-width:1240px; margin:0 auto;
+  }
+  .spot-grid.reverse{grid-template-columns:1fr 1.1fr;}
+  .spot-grid.reverse .spot-figure{order:2;}
+  .spot-figure{position:relative; border-radius:4px; overflow:hidden;}
+  .spot-figure img{width:100%;}
+  .spot-figure::after{
+    content:''; position:absolute; inset:0;
+    box-shadow:inset 0 0 90px rgba(0,0,0,0.45);
+    pointer-events:none;
+  }
+  .spot-text .eyebrow{margin-bottom:16px; display:block;}
+  .spot-text h2{font-size:clamp(34px,4vw,52px); color:var(--cream); margin-bottom:20px;}
+  .spot-text p.lead{color:var(--linen); font-size:17px; line-height:1.75; margin-bottom:30px;}
+  .feature-list{list-style:none; padding:0; margin:0 0 34px; display:grid; grid-template-columns:1fr 1fr; gap:14px 24px;}
+  .feature-list li{
+    font-size:14px; color:var(--cream); padding-left:20px; position:relative; line-height:1.5;
+  }
+  .feature-list li::before{
+    content:''; position:absolute; left:0; top:7px; width:8px; height:8px; border-radius:50%;
+    background:var(--amber-1);
+  }
+  .price-row{display:flex; align-items:baseline; gap:14px; margin-top:8px; border-top:1px solid var(--line); padding-top:24px;}
+  .price-row .price{font-family:'Cormorant Garamond',serif; font-size:34px; color:var(--amber-1);}
+  .price-row .price-note{font-size:12.5px; color:var(--linen-dim); letter-spacing:0.03em;}
+  @media(max-width:900px){
+    .spot-grid, .spot-grid.reverse{grid-template-columns:1fr;}
+    .spot-grid.reverse .spot-figure{order:0;}
+    .feature-list{grid-template-columns:1fr;}
+  }
+
+  /* ---------- full family band ---------- */
+  .band{position:relative; height:78vh; min-height:520px; overflow:hidden;}
+  .band img{width:100%; height:100%; object-fit:cover;}
+  .band::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(23,16,11,0.92) 0%, rgba(23,16,11,0.1) 45%, transparent 70%);
+  }
+  .band-caption{
+    position:absolute; left:5vw; bottom:56px; z-index:2; max-width:520px;
+  }
+  .band-caption .eyebrow{margin-bottom:10px; display:block;}
+  .band-caption h2{font-size:clamp(30px,3.6vw,48px); color:var(--cream);}
+
+  /* ---------- CMF / materials ---------- */
+  .cmf{background:var(--night-2);}
+  .cmf-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;
+    max-width:1240px; margin:0 auto;
+  }
+  .cmf-figure img{border-radius:4px;}
+  .swatches{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:36px;}
+  .swatch{border-radius:3px; overflow:hidden; border:1px solid var(--line);}
+  .swatch .chip{height:64px;}
+  .swatch .label{padding:10px 12px; font-size:11.5px; letter-spacing:0.05em; color:var(--linen); background:var(--night-1);}
+  .chip.tela{background:linear-gradient(135deg,#cdbba3,#a99878);}
+  .chip.opal{background:linear-gradient(135deg,#f3ead9,#d8c9ab);}
+  .chip.metal{background:linear-gradient(135deg,#c8c8c4,#8f8f8a);}
+  .chip.terra{background:linear-gradient(135deg,#a85434,#7a3a22);}
+  @media(max-width:900px){.cmf-grid{grid-template-columns:1fr;} .swatches{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- collection ---------- */
+  .collection{background:var(--night-1);}
+  .coll-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+    max-width:1240px; margin:0 auto;
+  }
+  .coll-figure{border-radius:4px; overflow:hidden;}
+  .coll-items{display:flex; flex-direction:column; gap:0;}
+  .coll-item{border-bottom:1px solid var(--line); padding:26px 0;}
+  .coll-item:first-child{padding-top:0;}
+  .coll-item h4{font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--amber-1); margin-bottom:8px; font-style:italic;}
+  .coll-item p{color:var(--linen); font-size:14.5px; line-height:1.7;}
+  @media(max-width:900px){.coll-grid{grid-template-columns:1fr;}}
+
+  /* ---------- manifesto ---------- */
+  .manifesto{
+    background:var(--night-2);
+    text-align:center;
+    padding:150px 5vw;
+    position:relative;
+  }
+  .manifesto::before{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 50% 60% at 50% 30%, rgba(232,168,84,0.14), transparent 70%);
+  }
+  .manifesto blockquote{
+    position:relative; z-index:1;
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400;
+    font-size:clamp(26px,3.6vw,44px); line-height:1.4; color:var(--cream);
+    max-width:820px; margin:0 auto;
+  }
+  .manifesto cite{
+    display:block; margin-top:28px; font-style:normal; font-size:12px;
+    letter-spacing:0.16em; text-transform:uppercase; color:var(--amber-1);
+  }
+  .attributes{
+    display:flex; justify-content:center; gap:44px; margin-top:60px; flex-wrap:wrap;
+    position:relative; z-index:1;
+  }
+  .attribute{font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--linen-dim);}
+  .attribute strong{display:block; color:var(--amber-1); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; text-transform:none; letter-spacing:0; margin-bottom:4px;}
+
+  /* ---------- newsletter / signup style band ---------- */
+  .signup{
+    background:var(--night-1); border-top:1px solid var(--line);
+    padding:90px 5vw; text-align:center;
+  }
+  .signup h2{font-size:clamp(28px,3.4vw,40px); color:var(--cream); margin-bottom:16px;}
+  .signup p{color:var(--linen); max-width:480px; margin:0 auto 30px;}
+  .signup-form{display:flex; justify-content:center; gap:12px; max-width:440px; margin:0 auto; flex-wrap:wrap;}
+  .signup-form input{
+    flex:1; min-width:220px; background:transparent; border:1px solid var(--line);
+    color:var(--cream); padding:15px 18px; font-family:'Jost',sans-serif; font-size:14px; border-radius:2px;
+  }
+  .signup-form input::placeholder{color:var(--linen-dim);}
+  .signup-form button{
+    background:var(--amber-1); color:var(--night-2); border:none; padding:15px 28px;
+    text-transform:uppercase; letter-spacing:0.08em; font-size:12.5px; font-weight:500; border-radius:2px; cursor:pointer;
+    transition:background .3s ease;
+  }
+  .signup-form button:hover{background:var(--cream);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--night-2); border-top:1px solid var(--line); padding:70px 5vw 30px;}
+  .foot-grid{
+    display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:40px;
+    max-width:1240px; margin:0 auto 50px;
+  }
+  .foot-brand .logo{margin-bottom:14px;}
+  .foot-brand p{color:var(--linen-dim); font-size:13.5px; line-height:1.7; max-width:280px;}
+  .foot-col h5{font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber-1); margin-bottom:18px; font-weight:500;}
+  .foot-col a{display:block; color:var(--linen); font-size:14px; margin-bottom:11px; transition:color .3s ease;}
+  .foot-col a:hover{color:var(--amber-1);}
+  .foot-bottom{
+    max-width:1240px; margin:0 auto; padding-top:26px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12px; color:var(--linen-dim);
+  }
+  @media(max-width:780px){.foot-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Envío gratuito a partir de 60 € <em>·</em> <strong>Reserva ya</strong> tu Vesper y recíbelo en septiembre</div>
+
+<nav>
+  <div class="logo">Vesper</div>
+  <div class="navlinks">
+    <a href="#sistema">Sistema</a>
+    <a href="#lusco">Lusco</a>
+    <a href="#cargador">Cargador</a>
+    <a href="#coleccion">Colección</a>
+    <a href="#manifiesto">Manifiesto</a>
+  </div>
+  <a href="#sistema" class="navcta">Descubre el sistema</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <img src="assets/hero-dormitorio.jpg" alt="Dormitorio en penumbra con Vesper Lusco iluminado junto a la cama">
+  <div class="hero-content reveal">
+    <h1>Para un<br><em>mejor</em> descanso</h1>
+    <p>Vesper es un sistema de bienestar doméstico que sustituye al smartphone en la mesita de noche — y le da un nuevo lugar, fuera del dormitorio.</p>
+    <div class="hero-ctas">
+      <a href="#sistema" class="btn-primary">Conocer el sistema</a>
+      <a href="#lusco" class="btn-ghost">Ver Lusco</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Descubre más</div>
+</header>
+
+<!-- TENSION / SOLUTION -->
+<section class="editorial" id="sistema">
+  <div class="section-head reveal">
+    <span class="eyebrow">El problema</span>
+    <h2>El móvil se queda porque es útil.<br>Por eso cuesta tanto dejarlo fuera.</h2>
+    <p>Alarma, reloj, luz, sonido y carga: el smartphone concentra tantas funciones nocturnas que apartarlo del dormitorio se siente casi imposible — aunque sepamos que su cercanía nos cuesta horas de sueño.</p>
+  </div>
+
+  <div class="ed-grid reveal">
+    <div class="ed-panel dark">
+      <span class="eyebrow" style="color:var(--linen-dim);">Antes</span>
+      <h3>Una pantalla junto a tu almohada</h3>
+      <p>Notificaciones, luz azul y el hábito de "solo mirar cinco minutos" convierten la mesita de noche en la última frontera activa del día — justo cuando el cuerpo necesita lo contrario.</p>
+    </div>
+    <div class="ed-figure">
+      <img src="assets/antes-mesita.jpg" alt="Mesita de noche con el móvil de un lado y Vesper Lusco del otro">
+    </div>
+  </div>
+
+  <div class="ed-grid reveal" style="margin-top:2px;">
+    <div class="ed-figure">
+      <img src="assets/ahora-luz-calida.jpg" alt="Persona ajustando la luz cálida de Vesper Lusco de noche">
+    </div>
+    <div class="ed-panel warm">
+      <span class="eyebrow">Ahora</span>
+      <h3>Un objeto que ya sabe qué hora es dormir</h3>
+      <p>Vesper no pide fuerza de voluntad. Sustituye las funciones nocturnas del móvil con luz cálida progresiva, sonido de acompañamiento y una alarma que despierta sin sobresaltos — y le da al teléfono un lugar fuera del alcance de la cama.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THREE ACTIONS -->
+<section class="actions" style="padding:0;">
+  <div class="actions-grid reveal">
+    <div class="action-card">
+      <span class="num">Uno</span>
+      <h3>Sustituye</h3>
+      <p>Reemplaza las funciones nocturnas esenciales del smartphone: alarma, hora, luz y sonido de acompañamiento.</p>
+    </div>
+    <div class="action-card">
+      <span class="num">Dos</span>
+      <h3>Separa</h3>
+      <p>El cargador externo le da al móvil un lugar fuera del dormitorio, transformando la carga en un gesto de desconexión.</p>
+    </div>
+    <div class="action-card">
+      <span class="num">Tres</span>
+      <h3>Acompaña</h3>
+      <p>Guía la transición hacia el sueño y el despertar con una interacción física simple, pensada para la penumbra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LUSCO SPOTLIGHT -->
+<section class="spotlight" id="lusco">
+  <div class="spot-grid reveal">
+    <div class="spot-figure">
+      <img src="assets/lusco-detalle.jpg" alt="Vesper Lusco encendido en la mesita de noche por la noche">
+    </div>
+    <div class="spot-text">
+      <span class="eyebrow">El cuerpo principal</span>
+      <h2>Lusco</h2>
+      <p class="lead">Del portugués <em>lusco-fusco</em>, la luz tenue del atardecer. Lusco permanece en la mesita de noche y resuelve todo lo que antes le pedías al móvil — sin pantalla que mirar.</p>
+      <ul class="feature-list">
+        <li>Alarma de dos fases, progresiva</li>
+        <li>Luz cálida regulable</li>
+        <li>Sonidos de acompañamiento</li>
+        <li>Consulta horaria discreta</li>
+        <li>Controles físicos táctiles</li>
+        <li>Batería de respaldo — 5h</li>
+      </ul>
+      <div class="price-row">
+        <span class="price">179–229 €</span>
+        <span class="price-note">Rango orientativo de venta directa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARGADOR SPOTLIGHT -->
+<section class="spotlight" id="cargador" style="background:var(--night-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="spot-grid reverse reveal">
+    <div class="spot-figure">
+      <img src="assets/cargador-entrada.jpg" alt="Cargador Vesper en una consola de entrada, fuera del dormitorio">
+    </div>
+    <div class="spot-text">
+      <span class="eyebrow">El cargador externo</span>
+      <h2>Un lugar,<br>fuera de la cama</h2>
+      <p class="lead">No es solo un cargador: es el gesto que separa tu día de tu descanso. Se coloca en el recibidor, la cocina o cualquier punto fuera del dormitorio, y convierte "dejar el móvil cargando" en un pequeño ritual de cierre del día.</p>
+      <ul class="feature-list">
+        <li>Carga inalámbrica compatible</li>
+        <li>Acabado textil continuo con Lusco</li>
+        <li>Base estable, antideslizante</li>
+        <li>Bandeja para llaves y objetos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FULL FAMILY BAND -->
+<section class="band">
+  <img src="assets/sistema-completo.jpg" alt="Sistema completo Vesper: Lusco, cargador, vela y bandeja de cerillas">
+  <div class="band-caption reveal">
+    <span class="eyebrow">Un sistema, no un gadget</span>
+    <h2>Vesper se piensa completo, de la mesita a la entrada de casa.</h2>
+  </div>
+</section>
+
+<!-- CMF -->
+<section class="cmf">
+  <div class="cmf-grid reveal">
+    <div class="cmf-figure">
+      <img src="assets/materiales-cmf.jpg" alt="Materiales de Vesper: tela, opalino, metal cepillado y papel terracota">
+    </div>
+    <div>
+      <span class="eyebrow">CMF</span>
+      <h2 class="serif" style="font-size:clamp(30px,3.6vw,44px); color:var(--cream); margin-top:14px;">Calidez doméstica, precisión técnica</h2>
+      <p style="color:var(--linen); line-height:1.75; margin-top:18px; font-size:15.5px;">La tela filtra la luz y suaviza la lectura tecnológica del objeto. El difusor opalino homogeneiza el resplandor cálido. El metal cepillado aparece solo donde se toca. Y la terracota conecta el sistema principal con su colección complementaria.</p>
+      <div class="swatches">
+        <div class="swatch"><div class="chip tela"></div><div class="label">Tela filtrante</div></div>
+        <div class="swatch"><div class="chip opal"></div><div class="label">Opalino cálido</div></div>
+        <div class="swatch"><div class="chip metal"></div><div class="label">Metal cepillado</div></div>
+        <div class="swatch"><div class="chip terra"></div><div class="label">Terracota</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="coleccion">
+  <div class="section-head reveal">
+    <span class="eyebrow">Colección complementaria</span>
+    <h2>El ritual continúa más allá de la mesita</h2>
+    <p>Vesper también se expresa en objetos pequeños que acompañan el mismo momento del día: la pausa antes de dormir.</p>
+  </div>
+  <div class="coll-grid reveal">
+    <div class="coll-figure">
+      <img src="assets/vela-vesper.jpg" alt="Vela Vesper en cerámica terracota con bandeja de cerillas">
+    </div>
+    <div class="coll-items">
+      <div class="coll-item">
+        <h4>Vela aromática</h4>
+        <p>Cuerpo de cerámica terracota, cera vegetal de soja y notas nocturnas suaves — lavanda, cedro, manzanilla. Su bandeja, inspirada en el cargador, guarda las cerillas.</p>
+      </div>
+      <div class="coll-item">
+        <h4>Set de tazas</h4>
+        <p>Cerámica terracota a juego con la vela, pensada para el último té de la noche o el primer café de la mañana.</p>
+      </div>
+      <div class="coll-item">
+        <h4>Infusiones calmantes</h4>
+        <p>Una línea de infusiones propia, formulada para acompañar el cierre del día — el mismo gesto de pausa que propone Lusco.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifiesto">
+  <blockquote class="reveal">
+    Vesper no elimina la tecnología de tu noche.<br>
+    La devuelve a su lugar — <em>contenida</em>, cálida y en silencio —<br>
+    para que el descanso vuelva a ser tuyo.
+  </blockquote>
+  <cite>Manifiesto Vesper</cite>
+  <div class="attributes reveal">
+    <div class="attribute"><strong>Cálido</strong>Nunca clínico</div>
+    <div class="attribute"><strong>Contenido</strong>Tecnología en segundo plano</div>
+    <div class="attribute"><strong>Consciente</strong>Sin promesas terapéuticas</div>
+    <div class="attribute"><strong>Doméstico</strong>Hecho para vivir en tu casa</div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup">
+  <h2 class="serif">Sé de los primeros en tenerlo</h2>
+  <p>Únete a la lista de espera y recibe un 10% de descuento en el lanzamiento, además de acceso anticipado antes que nadie.</p>
+  <form class="signup-form" onsubmit="return false;">
+    <input type="email" placeholder="tu@email.com" required>
+    <button type="submit">Reservar mi acceso</button>
+  </form>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo">Vesper</div>
+      <p>Sistema de desconexión digital para el descanso. Diseñado para devolverte la noche, sin renunciar a lo que el móvil hacía por ti.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Sistema</h5>
+      <a href="#lusco">Lusco</a>
+      <a href="#cargador">Cargador</a>
+      <a href="#coleccion">Colección</a>
+    </div>
+    <div class="foot-col">
+      <h5>Marca</h5>
+      <a href="#manifiesto">Manifiesto</a>
+      <a href="#sistema">El sistema</a>
+      <a href="#">CMF</a>
+    </div>
+    <div class="foot-col">
+      <h5>Ayuda</h5>
+      <a href="#">Envíos y devoluciones</a>
+      <a href="#">Garantía</a>
+      <a href="#">Contacto</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Vesper. Todos los derechos reservados.</span>
+    <span>Para un mejor descanso</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
